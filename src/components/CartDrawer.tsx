@@ -1,10 +1,14 @@
 "use client";
 
-import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
-import { X, Check, ShoppingBag, Truck, Minus, Plus, Trash2, Package } from "lucide-react";
+import { X, ShoppingBag, Truck, Minus, Plus, Trash2, Package } from "lucide-react";
 import { useCart } from "@/context/CartContext";
+import {
+  getProductImageKind,
+  LIGHT_STUDIO_STAGE,
+  DARK_IMAGE_STAGE,
+} from "@/lib/product-image";
 
 export default function CartDrawer() {
   const {
@@ -17,8 +21,6 @@ export default function CartDrawer() {
     removeItem,
     clearCart,
   } = useCart();
-
-  const [checkoutHovered, setCheckoutHovered] = useState<string | null>(null);
 
   return (
     <AnimatePresence>
@@ -39,7 +41,7 @@ export default function CartDrawer() {
             animate={{ x: 0 }}
             exit={{ x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
-            className="fixed top-0 right-0 h-full w-full md:w-[500px] bg-[#0a0a0a] shadow-[0_0_50px_rgba(0,0,0,0.5)] z-50 flex flex-col border-l border-white/10"
+            className="fixed top-0 right-0 h-full w-full md:w-[500px] bg-[#121619] shadow-[0_0_50px_rgba(0,0,0,0.5)] z-50 flex flex-col border-l border-white/10"
           >
             {/* Header */}
             <div className="flex justify-between items-center p-6 border-b border-white/10">
@@ -47,8 +49,8 @@ export default function CartDrawer() {
                 <ShoppingBag className="w-5 h-5 text-orange-500" />
                 Your Cart
                 {totalItems > 0 && (
-                  <span className="text-sm text-gray-500 font-normal normal-case">
-                    ({totalItems} {totalItems === 1 ? "item" : "items"})
+                  <span className="text-sm text-gray-400 font-normal normal-case">
+                    ({totalItems} {totalItems === 1 ? "unit" : "units"})
                   </span>
                 )}
               </h2>
@@ -70,36 +72,47 @@ export default function CartDrawer() {
                   <p className="text-gray-500 text-sm mb-6">
                     Add products to your cart to get started with your wholesale order.
                   </p>
-                  <button
+                  <Link
+                    href="/products"
                     onClick={closeCart}
                     className="px-6 py-3 bg-white text-black font-medium rounded-full hover:bg-gray-100 transition-colors text-sm"
                   >
                     Browse Collection
-                  </button>
+                  </Link>
                 </div>
               ) : (
                 <div className="p-6">
                   {/* Cart Items */}
                   <div className="space-y-6 mb-8">
-                    {itemsWithProducts.map((item) => (
+                    {itemsWithProducts.map((item) => {
+                      const thumbKind = getProductImageKind(item.color.image);
+                      return (
                       <motion.div
                         layout
                         initial={{ opacity: 0, y: 10 }}
                         animate={{ opacity: 1, y: 0 }}
                         exit={{ opacity: 0, x: 50 }}
                         key={`${item.productId}-${item.colorId}`}
-                        className="flex gap-4 bg-white/[0.02] rounded-xl p-4 border border-white/5"
+                        className="flex gap-3 sm:gap-4 bg-[#191d25] rounded-xl p-4 border border-white/[0.07]"
                       >
                         {/* Product Image */}
                         <Link
                           href={`/products/${item.product.slug}`}
                           onClick={closeCart}
-                          className="w-20 h-20 flex-shrink-0 bg-gradient-to-b from-white/5 to-transparent rounded-lg flex items-center justify-center"
+                          className={`w-16 h-16 sm:w-20 sm:h-20 flex-shrink-0 rounded-lg overflow-hidden flex items-center justify-center ${
+                            thumbKind === "light-studio" ? LIGHT_STUDIO_STAGE : DARK_IMAGE_STAGE
+                          }`}
                         >
                           <img
                             src={item.color.image}
                             alt={item.product.name}
-                            className="max-w-full max-h-full object-contain"
+                            className={`w-full h-full ${
+                              thumbKind === "light-studio"
+                                ? "object-contain mix-blend-multiply p-1.5"
+                                : thumbKind === "dark-cutout"
+                                ? "object-contain mix-blend-lighten p-1.5"
+                                : "object-cover"
+                            }`}
                           />
                         </Link>
 
@@ -116,34 +129,40 @@ export default function CartDrawer() {
                           <p className="text-gray-500 text-xs mb-1">
                             {item.color.name}
                           </p>
-                          <p className="text-orange-500 text-sm font-medium">
+                          <p className="text-orange-400 text-sm font-medium">
                             ${item.unitPrice.toFixed(2)} / unit
                           </p>
+                          <p className="text-[11px] text-gray-400">MOQ {item.product.minOrder} units</p>
 
                           {/* Quantity Controls */}
-                          <div className="flex items-center justify-between mt-3">
-                            <div className="flex items-center gap-2">
+                          <div className="flex items-center justify-between mt-2.5">
+                            <div className="flex items-center gap-1.5">
                               <button
+                                type="button"
+                                aria-label="Decrease quantity by 50"
+                                disabled={item.quantity <= item.product.minOrder}
                                 onClick={() =>
                                   updateQuantity(
                                     item.productId,
                                     item.colorId,
-                                    item.quantity - 1
+                                    item.quantity - 50
                                   )
                                 }
-                                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
+                                className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors disabled:opacity-30 disabled:cursor-not-allowed"
                               >
                                 <Minus className="w-3 h-3" />
                               </button>
-                              <span className="text-sm text-white w-6 text-center">
+                              <span className="text-sm text-white min-w-8 text-center">
                                 {item.quantity}
                               </span>
                               <button
+                                type="button"
+                                aria-label="Increase quantity by 50"
                                 onClick={() =>
                                   updateQuantity(
                                     item.productId,
                                     item.colorId,
-                                    item.quantity + 1
+                                    item.quantity + 50
                                   )
                                 }
                                 className="w-7 h-7 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center transition-colors"
@@ -171,27 +190,28 @@ export default function CartDrawer() {
                           </p>
                         </div>
                       </motion.div>
-                    ))}
+                      );
+                    })}
                   </div>
 
                   {/* Shipping Notice */}
-                  <div className="flex items-center text-xs text-orange-400 bg-orange-500/10 px-4 py-3 rounded-lg gap-2 border border-orange-500/20 mb-6">
-                    <Truck className="w-4 h-4 flex-shrink-0" />
-                    Ships globally via connected wholesale partners in 3-5 days.
+                  <div className="flex items-center text-xs text-orange-200 bg-orange-500/10 px-4 py-3 rounded-lg gap-2 border border-orange-500/20 mb-6 leading-relaxed">
+                    <Truck className="w-4 h-4 flex-shrink-0 text-orange-400" />
+                    Lead time 15–20 business days · Air 5–7 days / Sea 25–35 days transit.
                   </div>
 
                   {/* Order Summary */}
-                  <div className="bg-white/[0.02] rounded-xl p-4 border border-white/5 mb-6">
+                  <div className="bg-[#191d25] rounded-xl p-4 border border-white/[0.07] mb-6">
                     <div className="flex justify-between text-sm mb-2">
                       <span className="text-gray-400">Subtotal</span>
                       <span className="text-white">${totalPrice.toFixed(2)}</span>
                     </div>
-                    <div className="flex justify-between text-sm mb-2">
-                      <span className="text-gray-400">Shipping</span>
-                      <span className="text-gray-400">Calculated at checkout</span>
+                    <div className="flex justify-between text-sm mb-2 gap-4">
+                      <span className="text-gray-400">Freight</span>
+                      <span className="text-gray-300 text-right">Quoted by CBM &amp; destination</span>
                     </div>
                     <div className="border-t border-white/10 pt-3 mt-3 flex justify-between">
-                      <span className="text-white font-medium">Total</span>
+                      <span className="text-white font-medium">Est. goods total</span>
                       <span className="text-white font-bold text-lg">
                         ${totalPrice.toFixed(2)}
                       </span>
@@ -203,33 +223,32 @@ export default function CartDrawer() {
 
             {/* Footer Checkout Area */}
             {itemsWithProducts.length > 0 && (
-              <div className="p-6 border-t border-white/10 bg-black">
-                <p className="text-xs text-center text-gray-500 mb-4 tracking-wide uppercase">
-                  Select a partner to proceed
+              <div className="p-6 border-t border-white/10 bg-[#0d1014]">
+                <p className="text-xs text-center text-gray-400 mb-4 tracking-wide uppercase">
+                  Confirm specs &amp; freight with our sales team
                 </p>
                 <div className="grid grid-cols-2 gap-3">
-                  <button
-                    onMouseEnter={() => setCheckoutHovered("amazon")}
-                    onMouseLeave={() => setCheckoutHovered(null)}
-                    className={`w-full py-3 bg-[#ff9900] text-black font-bold tracking-wide rounded-lg transition-all flex justify-center items-center ${
-                      checkoutHovered === "amazon" ? "brightness-110" : ""
-                    }`}
+                  <Link
+                    href="/contact"
+                    onClick={closeCart}
+                    className="w-full py-3 bg-orange-500 text-black font-bold tracking-wide rounded-lg hover:bg-orange-400 transition-all flex justify-center items-center text-sm"
                   >
-                    Amazon B2B
-                  </button>
-                  <button
-                    onMouseEnter={() => setCheckoutHovered("alibaba")}
-                    onMouseLeave={() => setCheckoutHovered(null)}
-                    className={`w-full py-3 bg-[#FF6A00] text-white font-bold tracking-wide rounded-lg transition-all flex justify-center items-center ${
-                      checkoutHovered === "alibaba" ? "brightness-110" : ""
-                    }`}
+                    Get B2B Quote
+                  </Link>
+                  <a
+                    href="mailto:a1414984822@gmail.com?subject=Wholesale%20Quote%20Request"
+                    className="w-full py-3 bg-white text-black font-bold tracking-wide rounded-lg hover:bg-gray-100 transition-all flex justify-center items-center text-sm"
                   >
-                    Alibaba
-                  </button>
+                    Email Sales
+                  </a>
                 </div>
-                <button className="w-full mt-3 py-3 border border-white/20 text-white font-medium tracking-wide rounded-lg hover:bg-white/5 transition-all text-sm">
-                  Request Custom Quote (1000+ units)
-                </button>
+                <Link
+                  href="/contact"
+                  onClick={closeCart}
+                  className="block text-center w-full mt-3 py-3 border border-white/20 text-white font-medium tracking-wide rounded-lg hover:bg-white/5 transition-all text-sm"
+                >
+                  Laser Engraving (MOQ 500 units)
+                </Link>
                 <button
                   onClick={clearCart}
                   className="w-full mt-2 py-2 text-gray-500 text-xs hover:text-red-400 transition-colors"

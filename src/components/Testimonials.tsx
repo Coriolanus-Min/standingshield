@@ -12,10 +12,10 @@ const avgRating = (
 const testimonials = [
   {
     quote:
-      "Filled it with ice at a 6am trailhead — the cubes were still rattling around when I got back to the car at sunset. The engraving hasn't scratched after a full season of being tossed in my pack.",
+      "Filled it with ice at a 6am trailhead — the cubes were still rattling around when I got back to the car at sunset. The logo print hasn't faded or scratched after a full season of being tossed in my pack.",
     name: "Sarah Mitchell",
     role: "Trail Runner · Colorado, US",
-    product: "30oz · Midnight Black",
+    product: "20oz · Midnight Matte Black",
     rating: 5,
   },
   {
@@ -31,15 +31,15 @@ const testimonials = [
       "As a barista I'm picky about how long espresso stays hot. Twelve hours in, my flat white was still properly warm. The 20oz slides into my car's cup holder like it was designed for it — because it was.",
     name: "Elena Rodriguez",
     role: "Head Barista · Madrid, ES",
-    product: "20oz · Oatmeal Beige",
+    product: "20oz · Warm Desert Oatmeal",
     rating: 5,
   },
   {
     quote:
-      "Took the 40oz across 3,000km of overlanding through dust, corrugations and river crossings. A few honest scuffs on the powder coat, but the vacuum seal never gave up. Wish the handle shipped standard.",
+      "Took our 20oz shields across 3,000km of overlanding through dust, corrugations and river crossings. A few honest scuffs on the powder coat, but the vacuum seal never gave up.",
     name: "David Keller",
     role: "Overlander · Western Australia",
-    product: "40oz · Meteorite Grey",
+    product: "20oz · Meteorite Charcoal Grey",
     rating: 4,
   },
   {
@@ -47,7 +47,7 @@ const testimonials = [
       "It sits on my desk from the first standup to the last commit. Coffee stays hot through back-to-back meetings, and the anti-slip base has saved my keyboard more than once.",
     name: "Aisha Thompson",
     role: "Software Engineer · London, UK",
-    product: "30oz · Meteorite Grey",
+    product: "16oz · Brushed Steel Silver",
     rating: 5,
   },
   {
@@ -61,23 +61,28 @@ const testimonials = [
 ];
 
 function Stars({ count }: { count: number }) {
+  const pct = Math.max(0, Math.min(100, (count / 5) * 100));
   return (
-    <div className="flex items-center gap-0.5">
-      {Array.from({ length: 5 }).map((_, i) => (
-        <Star
-          key={i}
-          className={`w-4 h-4 ${
-            i < count ? "text-orange-500 fill-orange-500" : "text-gray-700"
-          }`}
-        />
-      ))}
+    <div className="relative inline-flex">
+      <div className="flex items-center gap-0.5">
+        {Array.from({ length: 5 }).map((_, i) => (
+          <Star key={i} className="w-4 h-4 text-gray-700" />
+        ))}
+      </div>
+      <div className="absolute inset-y-0 left-0 overflow-hidden" style={{ width: `${pct}%` }}>
+        <div className="flex w-max items-center gap-0.5">
+          {Array.from({ length: 5 }).map((_, i) => (
+            <Star key={i} className="w-4 h-4 text-orange-500 fill-orange-500" />
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
 
 export default function Testimonials() {
   return (
-    <section className="w-full bg-black py-20 md:py-32 border-t border-white/5">
+    <section className="w-full bg-background py-20 md:py-32 border-t border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
         <motion.div
@@ -109,8 +114,8 @@ export default function Testimonials() {
           <div className="flex items-center gap-3">
             <span className="text-4xl font-serif text-white">{avgRating}</span>
             <div>
-              <Stars count={5} />
-              <span className="text-gray-500 text-xs mt-1 block">
+              <Stars count={Number(avgRating)} />
+              <span className="text-gray-400 text-xs mt-1 block">
                 {totalReviews} verified reviews
               </span>
             </div>
@@ -118,12 +123,12 @@ export default function Testimonials() {
           <div className="hidden sm:block w-px h-10 bg-white/10" />
           <div className="text-center">
             <span className="text-2xl font-serif text-white block">96%</span>
-            <span className="text-gray-500 text-xs">would recommend</span>
+            <span className="text-gray-400 text-xs">would recommend</span>
           </div>
           <div className="hidden sm:block w-px h-10 bg-white/10" />
           <div className="text-center">
-            <span className="text-2xl font-serif text-white block">30+</span>
-            <span className="text-gray-500 text-xs">countries served</span>
+            <span className="text-2xl font-serif text-white block">60+</span>
+            <span className="text-gray-400 text-xs">countries served</span>
           </div>
         </motion.div>
 
@@ -136,7 +141,7 @@ export default function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.6, delay: (i % 3) * 0.1 }}
-              className="flex flex-col bg-white/[0.02] border border-white/5 rounded-2xl p-6 md:p-7 hover:border-white/10 transition-colors"
+              className="flex flex-col bg-[#171b22] border border-white/[0.08] rounded-2xl p-6 md:p-7 hover:border-white/15 transition-colors"
             >
               <div className="flex items-center justify-between mb-4">
                 <Stars count={t.rating} />

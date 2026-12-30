@@ -35,8 +35,10 @@ export default function Navbar() {
         initial={{ y: -100 }}
         animate={{ y: 0 }}
         transition={{ duration: 0.8, ease: "easeOut" }}
-        className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] z-50 grid grid-cols-3 items-center px-4 sm:px-6 md:px-12 py-4 sm:py-6 transition-all duration-300 ${
-          scrolled ? "bg-black/80 backdrop-blur-md py-3.5 sm:py-4" : "bg-transparent"
+        className={`fixed top-0 left-0 right-0 w-full max-w-[100vw] z-50 grid grid-cols-3 items-center px-4 sm:px-6 md:px-12 transition-all duration-300 ${
+          scrolled
+            ? "bg-[#121619]/90 backdrop-blur-md py-3 sm:py-3.5 border-b border-white/[0.06]"
+            : "bg-transparent py-4 sm:py-6"
         }`}
       >
         {/* 1. Left Section (1/3 width) */}
@@ -63,11 +65,11 @@ export default function Navbar() {
 
         {/* 2. Center Section (Perfectly Centered) */}
         <div className="flex justify-center">
-          <Link href="/" className="flex flex-col items-center group">
-            <h1 className="text-white font-serif text-xl sm:text-2xl md:text-3xl tracking-[0.15em] sm:tracking-[0.2em] uppercase font-bold leading-none text-center">
+          <Link href="/" className="flex flex-col items-center group" aria-label="Standing Shield home">
+            <span className="text-white font-serif text-xl sm:text-2xl md:text-3xl tracking-[0.15em] sm:tracking-[0.2em] uppercase font-bold leading-none text-center [text-shadow:0_2px_12px_rgba(0,0,0,0.45)]">
               Standing
-            </h1>
-            <span className="text-orange-500 opacity-90 text-[9px] sm:text-[10px] md:text-xs font-light lowercase font-sans tracking-[0.45em] sm:tracking-[0.6em] mt-1 sm:mt-1.5 transition-all group-hover:tracking-[0.8em]">
+            </span>
+            <span className="text-orange-400 text-[10px] sm:text-[11px] md:text-xs font-semibold lowercase font-sans tracking-[0.4em] sm:tracking-[0.5em] mt-1.5 transition-all group-hover:tracking-[0.55em] [text-shadow:0_1px_8px_rgba(0,0,0,0.65)]">
               shield
             </span>
           </Link>
@@ -117,7 +119,10 @@ export default function Navbar() {
             <div className="flex flex-col h-full p-6">
               <div className="flex justify-between items-center mb-12">
                 <h2 className="text-white font-serif text-xl tracking-widest uppercase font-bold">
-                  Standing <span className="text-orange-500">shield</span>
+                  Standing{" "}
+                  <span className="font-sans font-semibold text-orange-400 lowercase tracking-[0.2em]">
+                    shield
+                  </span>
                 </h2>
                 <button
                   onClick={() => setMobileMenuOpen(false)}

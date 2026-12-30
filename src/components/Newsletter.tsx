@@ -18,14 +18,14 @@ export default function Newsletter() {
   };
 
   return (
-    <section className="w-full bg-black py-20 md:py-28">
+    <section className="w-full bg-background py-20 md:py-28">
       <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.8 }}
-          className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/[0.02] px-6 py-12 sm:px-12 sm:py-16 text-center"
+          className="relative overflow-hidden rounded-3xl border border-white/10 bg-[#171b22] px-6 py-12 sm:px-12 sm:py-16 text-center"
         >
           {/* Soft orange glow accent */}
           <div
@@ -41,7 +41,7 @@ export default function Newsletter() {
               First to Know, First to Carry
             </h2>
             <p className="text-gray-400 max-w-lg mx-auto mb-8 text-sm sm:text-base">
-              New colorways, limited engravings and wholesale pricing drops — straight to your inbox. No noise, just the Shield.
+              New colorways, limited custom editions and wholesale pricing drops — straight to your inbox. No noise, just the Shield.
             </p>
 
             {status === "done" ? (

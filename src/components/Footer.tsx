@@ -1,27 +1,27 @@
 import Link from "next/link";
-import { Facebook, Twitter, Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { Mail, MapPin, Phone } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="w-full max-w-[100vw] overflow-x-clip bg-black text-white pt-20 pb-10 border-t border-white/10">
+    <footer className="w-full max-w-[100vw] overflow-x-clip bg-background text-white pt-20 pb-10 border-t border-white/10">
       <div className="max-w-7xl mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-12 mb-16">
           {/* Brand Column */}
           <div className="col-span-1 md:col-span-1 border-r border-white/10 pr-8 hidden md:block">
             <h2 className="text-white font-serif text-3xl tracking-widest uppercase font-bold mb-4 w-full">
               Standing<br />
-              <span className="text-orange-500 opacity-80 text-xl font-light lowercase font-sans block mt-1">
+              <span className="text-orange-400 text-xl font-semibold lowercase font-sans block mt-1">
                 shield
               </span>
             </h2>
             <p className="text-gray-400 text-sm mt-6 leading-relaxed">
-              Hardcore insulation meets urban aesthetics. We engineer premium, laser-engraved stainless steel drinkware built for the wild, sleek enough for the city.
+              Hardcore insulation meets urban aesthetics. Custom-branded stainless steel drinkware — crisp logo printing and laser etching — built for the wild, sleek enough for the city.
             </p>
           </div>
 
           <div className="col-span-1 md:hidden mb-4">
             <h2 className="text-white font-serif text-2xl tracking-widest uppercase font-bold mb-2">
-              Standing <span className="text-orange-500 opacity-80 text-lg font-light lowercase font-sans">shield</span>
+              Standing <span className="text-orange-400 text-lg font-semibold lowercase font-sans">shield</span>
             </h2>
             <p className="text-gray-400 text-sm mt-3">Premium insulated drinkware for every scene.</p>
           </div>
@@ -48,7 +48,7 @@ export default function Footer() {
             </h3>
             <ul className="space-y-4">
               <li><Link href="/contact" className="text-gray-400 hover:text-orange-500 transition-colors">B2B Wholesale Inquiry</Link></li>
-              <li><Link href="/contact" className="text-gray-400 hover:text-orange-500 transition-colors">Custom Logo Etching</Link></li>
+              <li><Link href="/contact" className="text-gray-400 hover:text-orange-500 transition-colors">Custom Logo Branding</Link></li>
               <li><Link href="/faq" className="text-gray-400 hover:text-orange-500 transition-colors">Shipping &amp; Returns</Link></li>
               <li><Link href="/faq" className="text-gray-400 hover:text-orange-500 transition-colors">Lifetime Warranty</Link></li>
               <li><Link href="/faq" className="text-gray-400 hover:text-orange-500 transition-colors">FAQ</Link></li>
@@ -93,26 +93,19 @@ export default function Footer() {
               </li>
               <li className="flex items-center text-gray-400 text-sm">
                 <Mail className="w-5 h-5 mr-3 flex-shrink-0 text-orange-500" />
-                <a href="mailto:publicuse113@gmail.com" className="hover:text-white transition-colors break-all">
-                  publicuse113@gmail.com
+                <a href="mailto:a1414984822@gmail.com" className="hover:text-white transition-colors break-all">
+                  a1414984822@gmail.com
                 </a>
               </li>
             </ul>
 
-            <div className="flex space-x-4">
-              <a href="#" aria-label="Facebook" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all">
-                <Facebook className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="Twitter" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all">
-                <Twitter className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="Instagram" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all">
-                <Instagram className="w-5 h-5" />
-              </a>
-              <a href="#" aria-label="LinkedIn" className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-gray-400 hover:bg-orange-500 hover:text-white transition-all">
-                <Linkedin className="w-5 h-5" />
-              </a>
-            </div>
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-orange-500/40 text-orange-300 hover:bg-orange-500 hover:text-black text-xs font-semibold uppercase tracking-wider transition-colors"
+            >
+              <Mail className="w-3.5 h-3.5" />
+              Wholesale &amp; OEM Inquiry
+            </Link>
           </div>
         </div>
 
@@ -122,26 +115,13 @@ export default function Footer() {
           </p>
 
           {/* Payment methods */}
-          <div className="flex flex-wrap items-center justify-center gap-2 order-1 md:order-2" aria-label="Accepted payment methods">
-            {[
-              { name: "Visa", src: "/images/logos/payments/visa.svg", h: "max-h-[18px]" },
-              { name: "Mastercard", src: "/images/logos/payments/mastercard.svg", h: "max-h-[24px]" },
-              { name: "American Express", src: "/images/logos/payments/amex.svg", h: "max-h-[24px]" },
-              { name: "PayPal", src: "/images/logos/payments/paypal.svg", h: "max-h-[18px]" },
-              { name: "Apple Pay", src: "/images/logos/payments/applepay.svg", h: "max-h-[18px]" },
-              { name: "Google Pay", src: "/images/logos/payments/gpay.svg", h: "max-h-[18px]" },
-            ].map((method) => (
+          <div className="flex flex-wrap items-center justify-center gap-2 order-1 md:order-2" aria-label="Accepted B2B payment methods">
+            {["T/T Wire Transfer", "L/C at Sight", "Alibaba Trade Assurance"].map((method) => (
               <span
-                key={method.name}
-                title={method.name}
-                className="flex items-center justify-center h-8 w-14 bg-white rounded-md px-2"
+                key={method}
+                className="flex items-center justify-center h-8 px-3 rounded-md border border-white/10 bg-white/[0.03] text-gray-300 text-xs font-medium"
               >
-                <img
-                  src={method.src}
-                  alt={method.name}
-                  loading="lazy"
-                  className={`${method.h} max-w-full w-auto object-contain`}
-                />
+                {method}
               </span>
             ))}
           </div>

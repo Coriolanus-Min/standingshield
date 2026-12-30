@@ -8,7 +8,7 @@ export default function ProductsGrid() {
   const featuredProducts = products.slice(0, 3);
 
   return (
-    <section className="w-full max-w-[100vw] overflow-x-clip bg-black pt-20 md:pt-32 pb-0">
+    <section className="w-full max-w-[100vw] overflow-x-clip bg-background pt-20 md:pt-28 pb-0">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
         <motion.div
@@ -25,7 +25,7 @@ export default function ProductsGrid() {
             Choose Your Shield
           </h2>
           <p className="text-gray-400 max-w-xl mx-auto">
-            Three sizes. One uncompromising standard. Engineered for every scene, built to last a lifetime.
+            Purpose-built silhouettes for commute, trail and café rituals — all sharing one uncompromising 316L standard.
           </p>
         </motion.div>
 
@@ -44,8 +44,8 @@ export default function ProductsGrid() {
           transition={{ duration: 0.6, delay: 0.3 }}
           className="mt-16 text-center"
         >
-          <p className="text-gray-500 text-sm mb-4">
-            Looking for custom laser engraving or bulk orders above 1,000 units?
+          <p className="text-gray-400 text-sm mb-4">
+            Custom logo printing from 100 units · Laser engraving &amp; Pantone OEM from 500 units · Volume pricing on 1,000+.
           </p>
           <a
             href="/contact"

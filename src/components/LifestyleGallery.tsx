@@ -15,8 +15,8 @@ const scenes = [
   {
     src: "/images/products/style2_transit_lifestyle.png",
     title: "Urban Commute",
-    tag: "16oz AeroLight Transit",
-    href: "/products/aerolight-transit-bottle-16oz",
+    tag: "16oz DuneShield Transit",
+    href: "/products/duneshield-transit-bottle-16oz",
     span: "md:col-span-1 md:row-span-1",
   },
   {
@@ -51,7 +51,7 @@ const scenes = [
 
 export default function LifestyleGallery() {
   return (
-    <section className="w-full max-w-[100vw] overflow-x-clip bg-black py-20 md:py-32">
+    <section className="w-full max-w-[100vw] overflow-x-clip bg-background py-20 md:py-32">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         {/* Section Header */}
         <motion.div
@@ -89,12 +89,12 @@ export default function LifestyleGallery() {
                   alt={scene.title}
                   className="absolute inset-0 w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-85 group-hover:opacity-95 transition-opacity" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/45 to-transparent opacity-90 group-hover:opacity-95 transition-opacity" />
                 <div className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/50 backdrop-blur-md border border-white/15 flex items-center justify-center text-white opacity-0 group-hover:opacity-100 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
                   <ArrowUpRight className="w-4 h-4 text-orange-400" />
                 </div>
                 <div className="absolute bottom-0 left-0 right-0 p-5 sm:p-6">
-                  <span className="text-[10px] uppercase tracking-[0.25em] text-orange-400 font-semibold block">
+                  <span className="text-xs uppercase tracking-[0.2em] text-orange-300 font-semibold block [text-shadow:0_1px_8px_rgba(0,0,0,0.9)]">
                     {scene.tag}
                   </span>
                   <h3 className="text-white font-serif text-lg sm:text-xl mt-1 group-hover:text-orange-200 transition-colors">

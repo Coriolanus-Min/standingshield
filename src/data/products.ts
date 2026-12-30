@@ -3,25 +3,25 @@ import { Product } from "@/types/product";
 export const products: Product[] = [
   {
     id: "shield-aerolight-16oz",
-    slug: "aerolight-transit-bottle-16oz",
-    name: "16oz AeroLight Transit Bottle",
-    subtitle: "Feather-Weight Commuter Series",
+    slug: "duneshield-transit-bottle-16oz",
+    name: "16oz DuneShield Transit Bottle",
+    subtitle: "DuneShield Everyday Carry Series",
     price: 36.99,
     capacity: "16oz / 470ml",
     category: "Transit Bottle",
     badge: "Best Seller",
     description:
-      "Engineered with Standing Shield Feather-Weight Insulation™ to deliver 33% lighter carry without compromising thermal retention. Features a slim stepped-shoulder silhouette that slips effortlessly into commuter backpacks and car cup holders, topped with a crystal-clear low-profile drink-through lid and our signature laser-etched camel rider emblem.",
+      "Engineered with DuneShield Vacuum Insulation to deliver 33% lighter carry without compromising thermal retention. Features a slim stepped-shoulder silhouette that slips effortlessly into commuter backpacks and car cup holders, topped with a crystal-clear low-profile drink-through lid and our signature camel rider emblem.",
     shortDescription:
-      "Ultra-lightweight 16oz stepped-shoulder commuter bottle with crystal-clear flip lid and signature camel rider etching.",
+      "Ultra-lightweight 16oz stepped-shoulder commuter bottle with crystal-clear flip lid and signature camel rider emblem.",
     colors: [
       {
         id: "silver",
         name: "Brushed Steel Silver",
         hex: "#c8ccd0",
-        image: "/images/products/style2_transit_silver_main.png",
+        image: "/images/products/style2_transit_silver_v2.webp",
         gallery: [
-          "/images/products/style2_transit_silver_main.png",
+          "/images/products/style2_transit_silver_v2.webp",
           "/images/products/style2_transit_shelf_band.png",
           "/images/products/style2_transit_lifestyle.png",
           "/images/products/style2_transit_black_main.png",
@@ -37,17 +37,17 @@ export const products: Product[] = [
           "/images/products/style2_transit_black_main.png",
           "/images/products/style2_transit_shelf_band.png",
           "/images/products/style2_transit_lifestyle.png",
-          "/images/products/style2_transit_silver_main.png",
+          "/images/products/style2_transit_silver_v2.webp",
         ],
         available: true,
       },
     ],
     features: [
-      "Feather-Weight spun stainless steel (33% lighter than standard bottles)",
+      "Lightweight spun stainless steel (33% lighter carry than standard bottles)",
       "Double-wall vacuum insulation (20h cold / 10h hot)",
       "Crystal-clear Tritan™ low-profile leak-proof transit lid",
       "Stepped ergonomic shoulder with slim commuter profile",
-      "Signature Standing Shield camel-rider laser engraving",
+      "Signature Standing Shield camel-rider emblem branding",
       "Fits all standard car cup holders and bike cages",
       "BPA-free and dishwasher safe",
     ],
@@ -57,7 +57,7 @@ export const products: Product[] = [
       Height: "20.2cm",
       Diameter: "6.9cm",
       Material: "316L Spun Stainless Steel",
-      Insulation: "Feather-Weight Double-Wall Vacuum",
+      Insulation: "DuneShield Double-Wall Vacuum",
       Lid: "Clear Low-Profile Flip Transit Lid",
       Base: "Brushed Anti-Slip Steel Base",
       Finish: "Satin Brushed / Matte Powder-Coat",
@@ -66,6 +66,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.9,
     reviewCount: 156,
+    launchVideo: "/videos/products/duneshield-16-launch.mp4",
+    launchVideoPoster: "/images/products/duneshield-16-launch-poster.jpg",
+    launchVideoTitle: "DuneShield 16 · Launch Film",
   },
   {
     id: "shield-pocket-coffee-10oz",
@@ -114,7 +117,7 @@ export const products: Product[] = [
       "Barista-friendly wide mouth for latte art and aroma retention",
       "Silicone-sealed splash-proof sip lid with lanyard loop",
       "Includes luxury hot-stamped Standing Shield gift box",
-      "Signature camel-rider emblem etched on the front body",
+      "Signature camel-rider emblem applied to the front body",
       "316L medical-grade stainless steel interior",
     ],
     specs: {
@@ -132,6 +135,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.9,
     reviewCount: 94,
+    launchVideo: "/videos/products/pocket-strap-coffee-tumbler-300ml-launch.mp4",
+    launchVideoPoster: "/images/products/pocket-strap-coffee-tumbler-300ml-launch-poster.jpg",
+    launchVideoTitle: "Pocket Strap 300 · Launch Film",
   },
   {
     id: "shield-pet-ceramic-480ml",
@@ -198,6 +204,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.8,
     reviewCount: 112,
+    launchVideo: "/videos/products/cute-pet-ceramic-bottle-480ml-launch.mp4",
+    launchVideoPoster: "/images/products/cute-pet-ceramic-bottle-480ml-launch-poster.jpg",
+    launchVideoTitle: "Cute Pet 480 · Launch Film",
   },
   {
     id: "shield-retro-chrome-500ml",
@@ -277,6 +286,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.9,
     reviewCount: 128,
+    launchVideo: "/videos/products/retro-chrome-cap-bottle-500ml-launch.mp4",
+    launchVideoPoster: "/images/products/retro-chrome-cap-bottle-500ml-launch-poster.jpg",
+    launchVideoTitle: "Retro Chrome 500 · Launch Film",
   },
   {
     id: "shield-fluted-sport-650ml",
@@ -337,7 +349,7 @@ export const products: Product[] = [
       "Color-matched low-profile flat screw cap with internal thermal plug",
       "Generous 650mL / 22oz hydration capacity for studio workouts",
       "Double-wall vacuum insulation (24h ice cold / 12h hot)",
-      "Tone-on-tone metallic laser-etched Standing Shield emblem",
+      "Tone-on-tone metallic Standing Shield emblem",
       "Sweat-free exterior keeps gym bags and reformer benches dry",
       "316L food-grade stainless steel inner chamber",
     ],
@@ -356,6 +368,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 4.9,
     reviewCount: 143,
+    launchVideo: "/videos/products/ombre-fluted-sport-bottle-650ml-launch.mp4",
+    launchVideoPoster: "/images/products/ombre-fluted-sport-bottle-650ml-launch-poster.jpg",
+    launchVideoTitle: "Studio Sport 650 · Launch Film",
   },
   {
     id: "shield-classic-tumbler-20oz",
@@ -367,7 +382,7 @@ export const products: Product[] = [
     category: "Classic Tumbler",
     badge: "Flagship Icon",
     description:
-      "The original Standing Shield icon. Built with a continuous, seamless straight-tapered cone silhouette framed by precision-machined top and bottom stainless steel rings. Finished in durable matte powder coat with our coin-scale laser-etched camel rider emblem.",
+      "The original Standing Shield icon. Built with a continuous, seamless straight-tapered cone silhouette framed by precision-machined top and bottom stainless steel rings. Finished in durable matte powder coat with our precision-branded camel rider emblem.",
     shortDescription:
       "Seamless straight-tapered 20oz insulated tumbler with dual stainless steel accent rings and clear slide lid.",
     colors: [
@@ -391,7 +406,7 @@ export const products: Product[] = [
         image: "/images/tumbler_midnight_black_1772804852319.png",
         gallery: [
           "/images/tumbler_midnight_black_1772804852319.png",
-          "/images/tech_tumbler.png",
+          "/images/tech_tumbler_v2.webp",
           "/images/tumbler_oatmeal_studio.png",
           "/images/tumbler_meteorite_grey_1772804871359.png",
         ],
@@ -413,7 +428,7 @@ export const products: Product[] = [
     ],
     features: [
       "Seamless straight-tapered silhouette with top & bottom stainless steel rings",
-      "Coin-scale laser-engraved Standing Shield camel rider emblem",
+      "Precision-branded Standing Shield camel rider emblem",
       "Double-wall copper-lined vacuum insulation (24h cold / 12h hot)",
       "Crystal-clear shatterproof Tritan™ splash-resistant slider lid",
       "Durable tactile matte powder coating resists scratches and sweat",
@@ -435,6 +450,9 @@ export const products: Product[] = [
     inStock: true,
     rating: 5.0,
     reviewCount: 218,
+    launchVideo: "/videos/products/classic-tapered-shield-tumbler-20oz-launch.mp4",
+    launchVideoPoster: "/images/products/classic-tapered-shield-tumbler-20oz-launch-poster.jpg",
+    launchVideoTitle: "Classic Shield 20 · Launch Film",
   },
 ];
 

@@ -30,7 +30,7 @@ const sections = [
   },
   {
     title: "6. Your Rights",
-    body: "Depending on your jurisdiction, you may have the right to access, correct, export, or delete your personal data. To exercise any of these rights, contact us at publicuse113@gmail.com.",
+    body: "Depending on your jurisdiction, you may have the right to access, correct, export, or delete your personal data. To exercise any of these rights, contact us at a1414984822@gmail.com.",
   },
   {
     title: "7. Changes to This Policy",
@@ -45,7 +45,7 @@ export default function PrivacyPage() {
       <section className="pt-32 pb-24 px-6 md:px-12 max-w-3xl mx-auto">
         <p className="text-orange-500 tracking-widest uppercase text-sm font-semibold mb-3">Legal</p>
         <h1 className="text-4xl md:text-5xl font-serif uppercase tracking-wider mb-2">Privacy Policy</h1>
-        <p className="text-gray-500 text-sm mb-12">Last updated: July 1, 2026 · Placeholder — final legal text pending review.</p>
+        <p className="text-gray-500 text-sm mb-12">Last updated: July 1, 2026</p>
 
         <div className="space-y-10">
           {sections.map((s) => (
@@ -58,8 +58,8 @@ export default function PrivacyPage() {
 
         <p className="text-gray-500 text-sm mt-16 border-t border-white/10 pt-8">
           Questions about this policy? Email{" "}
-          <a href="mailto:publicuse113@gmail.com" className="text-orange-500 hover:underline">
-            publicuse113@gmail.com
+          <a href="mailto:a1414984822@gmail.com" className="text-orange-500 hover:underline">
+            a1414984822@gmail.com
           </a>
           .
         </p>

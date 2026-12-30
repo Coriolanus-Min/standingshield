@@ -27,13 +27,13 @@ export default function ProductsCatalogClient() {
           All Six Shield Series
         </h1>
         <p className="text-gray-400 max-w-2xl mx-auto text-sm sm:text-base">
-          From feather-weight commuter bottles and ceramic-lined character vessels to heritage glossy roadster flasks — explore every Standing Shield silhouette.
+          From ultralight commuter bottles and ceramic-lined character vessels to heritage glossy roadster flasks — explore every Standing Shield silhouette.
         </p>
       </div>
 
       {/* Category Filter Pills & Compare Link */}
-      <div className="flex flex-col md:flex-row items-center justify-between gap-4 mb-12 pb-6 border-b border-white/10">
-        <div className="flex items-center gap-2 overflow-x-auto max-w-full pb-2 md:pb-0 no-scrollbar">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-12 pb-6 border-b border-white/10">
+        <div className="flex flex-nowrap md:flex-wrap items-center gap-2 overflow-x-auto md:overflow-visible max-w-full pb-2 md:pb-0 no-scrollbar">
           {categories.map((cat) => {
             const active = activeCategory === cat;
             const count =
@@ -62,7 +62,7 @@ export default function ProductsCatalogClient() {
 
         <Link
           href="/compare"
-          className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 transition-colors text-xs sm:text-sm font-medium whitespace-nowrap"
+          className="inline-flex items-center justify-center self-start lg:self-center gap-2 px-5 py-2.5 rounded-full border border-orange-500/30 bg-orange-500/10 text-orange-400 hover:bg-orange-500/20 transition-colors text-xs sm:text-sm font-medium whitespace-nowrap flex-shrink-0"
         >
           <Scale className="w-4 h-4" />
           Compare Specs Side-by-Side
@@ -82,13 +82,13 @@ export default function ProductsCatalogClient() {
       {/* B2B OEM Custom Mold Banner */}
       <div className="mt-20 rounded-3xl border border-white/10 bg-gradient-to-r from-white/[0.03] via-orange-500/[0.05] to-white/[0.03] p-8 sm:p-12 text-center">
         <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-orange-500/10 border border-orange-500/20 text-orange-400 text-xs uppercase tracking-widest mb-4">
-          <Sparkles className="w-3.5 h-3.5" /> Custom OEM &amp; Laser Etching
+          <Sparkles className="w-3.5 h-3.5" /> Custom Branding &amp; OEM
         </div>
         <h2 className="text-2xl sm:text-3xl font-serif text-white uppercase tracking-wider mb-3">
           Need Custom Colorways or Private-Label Tooling?
         </h2>
         <p className="text-gray-400 text-sm sm:text-base max-w-xl mx-auto mb-6">
-          All 6 Standing Shield mold lines support custom Pantone powder/lacquer finishes, 1-yuan-coin scale laser branding, and retail gift-box packaging starting from 100 units.
+          All 6 series support custom logo printing (silk-screen / heat-transfer) from 100 units, plus precision laser engraving and Pantone OEM finishes from 500 units, and retail gift-box packaging.
         </p>
         <Link
           href="/contact"

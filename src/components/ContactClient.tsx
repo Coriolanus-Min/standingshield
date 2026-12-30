@@ -10,13 +10,17 @@ import Locations from "./Locations";
 
 const inquiryTypes = [
   { id: "wholesale", label: "Wholesale Inquiry", icon: Building2 },
-  { id: "custom", label: "Custom Engraving", icon: MessageSquare },
+  { id: "custom", label: "Custom Logo Branding", icon: MessageSquare },
   { id: "bulk", label: "Bulk Order (1000+)", icon: Package },
   { id: "other", label: "Other", icon: Mail },
 ];
 
 export default function ContactClient() {
   const [submitted, setSubmitted] = useState(false);
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState("");
+  const [copied, setCopied] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
   const [form, setForm] = useState({
     name: "",
     email: "",
@@ -32,10 +36,61 @@ export default function ContactClient() {
     setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const buildInquiryText = () => {
+    const typeLabel = inquiryTypes.find((t) => t.id === form.type)?.label || form.type;
+    return [
+      `Name: ${form.name}`,
+      `Email: ${form.email}`,
+      `Company: ${form.company || "-"}`,
+      `Inquiry Type: ${typeLabel}`,
+      `Estimated Quantity: ${form.quantity || "-"}`,
+      "",
+      form.message,
+    ].join("\n");
+  };
+
+  const buildMailto = () =>
+    `mailto:a1414984822@gmail.com?subject=${encodeURIComponent(
+      `Standing Shield B2B Inquiry — ${form.company || form.name}`
+    )}&body=${encodeURIComponent(buildInquiryText())}`;
+
+  const handleCopy = async () => {
+    try {
+      await navigator.clipboard.writeText(buildInquiryText());
+      setCopied(true);
+      setTimeout(() => setCopied(false), 2000);
+    } catch {
+      setSubmitError("Copy failed — please select and copy your message manually.");
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In production, this would send to an API endpoint
-    setSubmitted(true);
+    if (submitting) return;
+    setSubmitting(true);
+    setSubmitError("");
+    try {
+      const res = await fetch("/api/inquiry", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ ...form, website: honeypot }),
+      });
+      const data = await res.json().catch(() => null);
+      if (res.ok && data?.ok) {
+        setSubmitted(true);
+      } else {
+        const raw = typeof data?.message === "string" ? data.message : "";
+        setSubmitError(
+          /activation/i.test(raw)
+            ? "Online delivery is almost ready. To reach our team right now, use 'Send via Email App' below (your message is pre-filled)."
+            : raw || "Online delivery failed. Please send via your email app or copy the inquiry below."
+        );
+      }
+    } catch {
+      setSubmitError("Network error. Please send via your email app or copy the inquiry below.");
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -65,7 +120,7 @@ export default function ContactClient() {
               Let&apos;s Build Together
             </h1>
             <p className="text-gray-400 leading-relaxed mb-6 max-w-md">
-              Whether you are looking for wholesale pricing, custom laser engraving,
+              Whether you are looking for wholesale pricing, custom logo printing or laser engraving,
               or a bulk order partnership, our B2B team is ready to shield your business.
             </p>
 
@@ -101,10 +156,10 @@ export default function ContactClient() {
                 <div>
                   <h3 className="text-white font-medium mb-1">Email</h3>
                   <a
-                    href="mailto:publicuse113@gmail.com"
+                    href="mailto:a1414984822@gmail.com"
                     className="text-gray-400 hover:text-white transition-colors"
                   >
-                    publicuse113@gmail.com
+                    a1414984822@gmail.com
                   </a>
                 </div>
               </div>
@@ -171,7 +226,7 @@ export default function ContactClient() {
                   Message Sent
                 </h2>
                 <p className="text-gray-400 mb-8">
-                  Thank you for reaching out. Our B2B team will get back to you within 24 hours.
+                  Thank you for reaching out. Our B2B team will reply to {form.email} within 1–2 business days.
                 </p>
                 <button
                   onClick={() => {
@@ -295,16 +350,49 @@ export default function ContactClient() {
                   />
                 </div>
 
+                <input
+                  type="text"
+                  name="website"
+                  value={honeypot}
+                  onChange={(e) => setHoneypot(e.target.value)}
+                  tabIndex={-1}
+                  autoComplete="off"
+                  aria-hidden="true"
+                  className="hidden"
+                />
+
+                {submitError && (
+                  <div className="rounded-xl border border-orange-500/30 bg-orange-500/10 p-4 text-sm text-gray-200">
+                    <p className="mb-3">{submitError}</p>
+                    <div className="flex flex-wrap gap-2">
+                      <a
+                        href={buildMailto()}
+                        className="px-4 py-2 rounded-lg bg-orange-500 text-black font-medium text-xs hover:bg-orange-400 transition-colors"
+                      >
+                        Send via Email App
+                      </a>
+                      <button
+                        type="button"
+                        onClick={handleCopy}
+                        className="px-4 py-2 rounded-lg border border-white/20 text-white text-xs hover:bg-white/10 transition-colors"
+                      >
+                        {copied ? "Copied" : "Copy Inquiry"}
+                      </button>
+                    </div>
+                  </div>
+                )}
+
                 <button
                   type="submit"
-                  className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors"
+                  disabled={submitting}
+                  className="w-full flex items-center justify-center gap-2 px-8 py-4 bg-white text-black rounded-full font-medium hover:bg-gray-100 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
                 >
                   <Send className="w-4 h-4" />
-                  Send Inquiry
+                  {submitting ? "Sending..." : "Send Inquiry"}
                 </button>
 
-                <p className="text-xs text-gray-600 text-center">
-                  We respect your privacy. Your information will never be shared.
+                <p className="text-xs text-gray-400 text-center">
+                  Delivered directly to a1414984822@gmail.com · Your information is never shared.
                 </p>
               </form>
             )}

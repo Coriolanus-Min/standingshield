@@ -6,29 +6,29 @@ import { Truck, ShieldCheck, RotateCcw, Lock } from "lucide-react";
 const promises = [
   {
     icon: Truck,
-    title: "Free Global Shipping",
-    text: "On wholesale orders over $1,000",
+    title: "Global Freight",
+    text: "Air & sea shipping to 60+ countries",
   },
   {
     icon: ShieldCheck,
     title: "Lifetime Warranty",
-    text: "Every Shield covered, for life",
+    text: "Covers manufacturing defects",
   },
   {
     icon: RotateCcw,
     title: "30-Day Returns",
-    text: "No questions. No hassle.",
+    text: "Unused goods in original packaging",
   },
   {
     icon: Lock,
-    title: "Secure Checkout",
-    text: "256-bit SSL encrypted payment",
+    title: "Secure B2B Payment",
+    text: "T/T, L/C & Trade Assurance",
   },
 ];
 
 export default function TrustBar() {
   return (
-    <section className="w-full bg-black border-y border-white/5">
+    <section className="w-full bg-background border-y border-white/[0.08]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <div className="grid grid-cols-2 lg:grid-cols-4">
           {promises.map((item, i) => (
@@ -45,7 +45,7 @@ export default function TrustBar() {
                 <h3 className="text-white text-xs sm:text-sm font-semibold uppercase tracking-wider">
                   {item.title}
                 </h3>
-                <p className="text-gray-500 text-[11px] sm:text-xs mt-0.5">{item.text}</p>
+                <p className="text-gray-400 text-xs mt-1 leading-snug">{item.text}</p>
               </div>
             </motion.div>
           ))}

@@ -5,6 +5,7 @@ import Link from "next/link";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, ArrowRight } from "lucide-react";
 import { products } from "@/data/products";
+import { getProductImageKind } from "@/lib/product-image";
 
 interface SearchOverlayProps {
   isOpen: boolean;
@@ -99,11 +100,23 @@ export default function SearchOverlay({ isOpen, onClose }: SearchOverlayProps) {
                   onClick={onClose}
                   className="flex items-center gap-4 bg-white/[0.03] hover:bg-white/[0.06] rounded-xl p-4 border border-white/5 hover:border-white/10 transition-colors group"
                 >
-                  <div className="w-14 h-14 flex-shrink-0 bg-gradient-to-b from-white/5 to-transparent rounded-lg flex items-center justify-center">
+                  <div
+                    className={`w-14 h-14 flex-shrink-0 rounded-lg overflow-hidden flex items-center justify-center ${
+                      getProductImageKind(product.colors[0].image) === "light-studio"
+                        ? "bg-[#f2f0ec]"
+                        : "bg-[#14181f]"
+                    }`}
+                  >
                     <img
                       src={product.colors[0].image}
                       alt={product.name}
-                      className="max-w-full max-h-full object-contain"
+                      className={`w-full h-full ${
+                        getProductImageKind(product.colors[0].image) === "light-studio"
+                          ? "object-contain mix-blend-multiply p-1.5"
+                          : getProductImageKind(product.colors[0].image) === "dark-cutout"
+                          ? "object-contain mix-blend-lighten p-1.5"
+                          : "object-cover"
+                      }`}
                     />
                   </div>
                   <div className="flex-1 min-w-0">

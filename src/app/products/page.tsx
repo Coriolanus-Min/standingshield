@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function ProductsPage() {
   return (
-    <main className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-black">
+    <main className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-background">
       <Navbar />
       <ProductsCatalogClient />
       <Footer />

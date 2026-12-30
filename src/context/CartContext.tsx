@@ -2,7 +2,7 @@
 
 import React, { createContext, useContext, useState, useCallback, useMemo, useEffect, ReactNode } from "react";
 import { CartItem, CartItemWithProduct } from "@/types/product";
-import { products, getProductById } from "@/data/products";
+import { getProductById } from "@/data/products";
 
 interface CartContextType {
   isCartOpen: boolean;
@@ -36,7 +36,12 @@ export function CartProvider({ children }: { children: ReactNode }) {
       const saved = localStorage.getItem(CART_STORAGE_KEY);
       if (saved) {
         const parsed = JSON.parse(saved) as CartItem[];
-        setItems(parsed);
+        setItems(
+          parsed.map((item) => {
+            const minOrder = getProductById(item.productId)?.minOrder ?? 1;
+            return item.quantity < minOrder ? { ...item, quantity: minOrder } : item;
+          })
+        );
       }
     } catch {
       // ignore parse errors
@@ -78,10 +83,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
   }, []);
 
   const updateQuantity = useCallback((productId: string, colorId: string, quantity: number) => {
-    if (quantity <= 0) {
-      removeItem(productId, colorId);
-      return;
-    }
+    const minOrder = getProductById(productId)?.minOrder ?? 1;
+    if (quantity < minOrder) return;
     setItems((prev) =>
       prev.map((i) =>
         i.productId === productId && i.colorId === colorId
@@ -89,7 +92,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
           : i
       )
     );
-  }, [removeItem]);
+  }, []);
 
   const clearCart = useCallback(() => setItems([]), []);
 

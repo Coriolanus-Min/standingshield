@@ -12,7 +12,7 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-black">
+    <main className="min-h-screen w-full max-w-[100vw] overflow-x-clip bg-background">
       <Navbar />
       <HeroCarousel />
       <TrustBar />

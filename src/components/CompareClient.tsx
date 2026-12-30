@@ -43,7 +43,7 @@ export default function CompareClient() {
         </motion.div>
 
         {/* Comparison Table */}
-        <div className="overflow-x-auto">
+        <div className="overflow-x-auto no-scrollbar">
           <table className="w-full min-w-[700px]">
             <thead>
               <tr>

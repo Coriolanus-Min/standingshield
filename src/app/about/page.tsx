@@ -14,7 +14,7 @@ const milestones = [
   { year: "2019", title: "First Prototype", text: "A workshop, a lathe, and a stubborn idea: a tumbler that outlasts the day." },
   { year: "2021", title: "Vacuum Mastery", text: "Our double-wall line hits 24h cold retention in third-party lab tests." },
   { year: "2023", title: "Laser Atelier", text: "In-house laser engraving studio opens — every camel rider etched to order." },
-  { year: "2025", title: "Global B2B", text: "Wholesale partners in 30+ countries across every major marketplace." },
+  { year: "2025", title: "Global B2B", text: "Supplying wholesale orders to 60+ countries from hubs in China and Thailand." },
 ];
 
 export default function AboutPage() {
@@ -55,7 +55,7 @@ export default function AboutPage() {
           </p>
           <p className="text-gray-400 leading-relaxed">
             Every Shield vessel is crafted from medical-grade 316L stainless steel or pure ceramic-lined
-            interiors, sealed with a copper-backed double-wall vacuum, and finished with our coin-scale
+            interiors, sealed with a copper-backed double-wall vacuum, and finished with our precision
             laser-engraved camel rider — a mark of endurance, carrying comfort across any terrain.
           </p>
         </div>
@@ -119,7 +119,7 @@ export default function AboutPage() {
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
           {[
             { src: "/images/products/style3_coffee_lifestyle.png", alt: "300mL Pocket Strap Coffee Cup in café" },
-            { src: "/images/products/style2_transit_lifestyle.png", alt: "16oz AeroLight Transit Bottle in commuter backpack" },
+            { src: "/images/products/style2_transit_lifestyle.png", alt: "16oz DuneShield Transit Bottle in commuter backpack" },
             { src: "/images/products/style5_sport_lifestyle_lineup.png", alt: "650mL Studio Sport Bottles in Pilates studio" },
             { src: "/images/products/style1_pet_lifestyle.png", alt: "480mL Cute Pet Ceramic Bottle at afternoon tea" },
           ].map((img) => (

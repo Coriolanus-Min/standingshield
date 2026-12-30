@@ -17,8 +17,8 @@ const sections = [
     body: "All products are offered primarily for wholesale purchase and are subject to the stated minimum order quantities. Prices, specifications, and availability may change without notice. A binding contract forms only upon our written order confirmation.",
   },
   {
-    title: "3. Custom Engraving",
-    body: "Custom laser-engraving orders require artwork approval before production. You represent that you own or have licensed all rights to any logo or artwork you submit, and you indemnify us against third-party claims arising from its use.",
+    title: "3. Custom Branding & Engraving",
+    body: "Custom logo printing (silk-screen / heat-transfer) and laser-engraving orders require artwork approval before production. You represent that you own or have licensed all rights to any logo or artwork you submit, and you indemnify us against third-party claims arising from its use.",
   },
   {
     title: "4. Intellectual Property",
@@ -45,7 +45,7 @@ export default function TermsPage() {
       <section className="pt-32 pb-24 px-6 md:px-12 max-w-3xl mx-auto">
         <p className="text-orange-500 tracking-widest uppercase text-sm font-semibold mb-3">Legal</p>
         <h1 className="text-4xl md:text-5xl font-serif uppercase tracking-wider mb-2">Terms of Service</h1>
-        <p className="text-gray-500 text-sm mb-12">Last updated: July 1, 2026 · Placeholder — final legal text pending review.</p>
+        <p className="text-gray-500 text-sm mb-12">Last updated: July 1, 2026</p>
 
         <div className="space-y-10">
           {sections.map((s) => (
@@ -58,8 +58,8 @@ export default function TermsPage() {
 
         <p className="text-gray-500 text-sm mt-16 border-t border-white/10 pt-8">
           Questions about these terms? Email{" "}
-          <a href="mailto:publicuse113@gmail.com" className="text-orange-500 hover:underline">
-            publicuse113@gmail.com
+          <a href="mailto:a1414984822@gmail.com" className="text-orange-500 hover:underline">
+            a1414984822@gmail.com
           </a>
           .
         </p>

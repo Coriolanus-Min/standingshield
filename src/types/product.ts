@@ -25,6 +25,9 @@ export interface Product {
   inStock: boolean;
   rating: number;
   reviewCount: number;
+  launchVideo?: string;
+  launchVideoPoster?: string;
+  launchVideoTitle?: string;
 }
 
 export interface CartItem {

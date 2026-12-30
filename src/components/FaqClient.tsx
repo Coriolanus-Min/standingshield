@@ -13,11 +13,11 @@ const faqs = [
     items: [
       {
         q: "What is the minimum order quantity (MOQ)?",
-        a: "Our standard MOQ is 100 units per SKU. For custom laser engraving or OEM projects, the MOQ starts at 500 units. Bulk orders above 1,000 units receive tiered pricing discounts.",
+        a: "Our standard MOQ is 100 units per SKU, which includes custom logo printing (silk-screen or heat-transfer). Custom laser engraving and full OEM projects start at 500 units. Bulk orders above 1,000 units receive tiered pricing discounts.",
       },
       {
-        q: "Do you offer custom logo laser engraving?",
-        a: "Yes, we specialize in high-precision blue laser engraving. You can submit your logo in vector format (AI, EPS, SVG) and we will provide a digital mockup within 48 hours. Custom engraving MOQ is 500 units.",
+        q: "Do you offer custom logo printing or laser engraving?",
+        a: "Yes. For small-batch orders from 100 units per SKU, we apply your logo with durable silk-screen or heat-transfer printing. For orders of 500 units or more, we offer high-precision blue laser engraving. Submit your logo in vector format (AI, EPS, SVG) and we will provide a digital mockup within 48 hours.",
       },
       {
         q: "Can I order samples before placing a bulk order?",
@@ -77,7 +77,7 @@ export default function FaqClient() {
   };
 
   return (
-    <div className="min-h-screen bg-black text-white">
+    <div className="min-h-screen bg-background text-white">
       <Navbar />
 
       <div className="pt-28 pb-8 px-6 md:px-12 max-w-4xl mx-auto">
