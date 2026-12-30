@@ -67,22 +67,40 @@ export default function ContactClient() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
+    if (honeypot.trim()) {
+      setSubmitted(true);
+      return;
+    }
     setSubmitting(true);
     setSubmitError("");
     try {
-      const res = await fetch("/api/inquiry", {
+      // Browser-direct submission: FormSubmit's Cloudflare blocks datacenter IPs (e.g. Vercel serverless),
+      // whereas visitor browsers pass through cleanly with CORS allowed on /ajax/.
+      const typeLabel = inquiryTypes.find((t) => t.id === form.type)?.label || form.type;
+      const res = await fetch("https://formsubmit.co/ajax/a1414984822@gmail.com", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, website: honeypot }),
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `Standing Shield B2B — ${typeLabel} — ${form.name.trim().slice(0, 120)}`,
+          _replyto: form.email.trim(),
+          _template: "table",
+          _captcha: "false",
+          Name: form.name.trim().slice(0, 120),
+          Email: form.email.trim(),
+          Company: form.company.trim().slice(0, 200) || "-",
+          "Inquiry Type": typeLabel,
+          "Estimated Quantity": form.quantity.trim().slice(0, 100) || "-",
+          Message: form.message.trim().slice(0, 5000),
+        }),
       });
       const data = await res.json().catch(() => null);
-      if (res.ok && data?.ok) {
+      if (res.ok && (data?.success === true || data?.success === "true")) {
         setSubmitted(true);
       } else {
         const raw = typeof data?.message === "string" ? data.message : "";
         setSubmitError(
           /activation/i.test(raw)
-            ? "Online delivery is almost ready. To reach our team right now, use 'Send via Email App' below (your message is pre-filled)."
+            ? "Online delivery is almost ready on this domain. To reach our team right now, use 'Send via Email App' below (your message is pre-filled)."
             : raw || "Online delivery failed. Please send via your email app or copy the inquiry below."
         );
       }
