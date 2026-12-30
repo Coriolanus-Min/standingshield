@@ -39,10 +39,15 @@ export async function POST(request: Request) {
   const typeLabel = TYPE_LABELS[type] || "General Inquiry";
 
   const reqOrigin = request.headers.get("origin") || "";
+  const fwdHost = request.headers.get("x-forwarded-host") || request.headers.get("host") || "";
+  const fwdProto = request.headers.get("x-forwarded-proto") || "https";
+  const fallbackOrigin = fwdHost
+    ? `${fwdProto}://${fwdHost}`
+    : process.env.NEXT_PUBLIC_SITE_URL || "https://standing-shield.vercel.app";
   const origin =
     reqOrigin.startsWith("https://") || reqOrigin.startsWith("http://")
       ? reqOrigin
-      : "https://standingshield.com";
+      : fallbackOrigin;
 
   try {
     const res = await fetch(`https://formsubmit.co/ajax/${TO_EMAIL}`, {
@@ -74,13 +79,15 @@ export async function POST(request: Request) {
       return NextResponse.json({ ok: true });
     }
 
+    const relayMsg = typeof data?.message === "string" ? data.message : "";
+    const needsActivation = /activation/i.test(relayMsg);
     return NextResponse.json(
       {
         ok: false,
-        message:
-          typeof data?.message === "string"
-            ? data.message
-            : "Email relay did not accept the message. Please use the email app or copy option below.",
+        code: needsActivation ? "activation_required" : "relay_error",
+        message: needsActivation
+          ? "Online relay is being activated on this domain. Please use the Send via Email App or Copy Inquiry option below to reach us directly."
+          : relayMsg || "Email relay did not accept the message. Please use the email app or copy option below.",
       },
       { status: 502 }
     );

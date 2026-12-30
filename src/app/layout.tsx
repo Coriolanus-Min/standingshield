@@ -25,7 +25,7 @@ export const viewport: Viewport = {
 };
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://standingshield.com"),
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://standing-shield.vercel.app"),
   title: {
     default: "Standing Shield - Premium Insulated Drinkware",
     template: "%s | Standing Shield",
