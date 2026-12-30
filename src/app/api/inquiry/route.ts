@@ -73,7 +73,13 @@ export async function POST(request: Request) {
       signal: AbortSignal.timeout(20000),
     });
 
-    const data = await res.json().catch(() => null);
+    const rawText = await res.text().catch(() => "");
+    let data: Record<string, unknown> | null = null;
+    try {
+      data = JSON.parse(rawText);
+    } catch {
+      data = null;
+    }
     const success = res.ok && (data?.success === true || data?.success === "true");
     if (success) {
       return NextResponse.json({ ok: true });
@@ -88,6 +94,8 @@ export async function POST(request: Request) {
         message: needsActivation
           ? "Online relay is being activated on this domain. Please use the Send via Email App or Copy Inquiry option below to reach us directly."
           : relayMsg || "Email relay did not accept the message. Please use the email app or copy option below.",
+        relayStatus: res.status,
+        relayDetail: rawText.slice(0, 220),
       },
       { status: 502 }
     );
