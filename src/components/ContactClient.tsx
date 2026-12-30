@@ -64,7 +64,7 @@ export default function ContactClient() {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting) return;
     if (honeypot.trim()) {
@@ -73,42 +73,76 @@ export default function ContactClient() {
     }
     setSubmitting(true);
     setSubmitError("");
-    try {
-      // Browser-direct submission: FormSubmit's Cloudflare blocks datacenter IPs (e.g. Vercel serverless),
-      // whereas visitor browsers pass through cleanly with CORS allowed on /ajax/.
-      const typeLabel = inquiryTypes.find((t) => t.id === form.type)?.label || form.type;
-      const res = await fetch("https://formsubmit.co/ajax/a1414984822@gmail.com", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `Standing Shield B2B — ${typeLabel} — ${form.name.trim().slice(0, 120)}`,
-          _replyto: form.email.trim(),
-          _template: "table",
-          _captcha: "false",
-          Name: form.name.trim().slice(0, 120),
-          Email: form.email.trim(),
-          Company: form.company.trim().slice(0, 200) || "-",
-          "Inquiry Type": typeLabel,
-          "Estimated Quantity": form.quantity.trim().slice(0, 100) || "-",
-          Message: form.message.trim().slice(0, 5000),
-        }),
-      });
-      const data = await res.json().catch(() => null);
-      if (res.ok && (data?.success === true || data?.success === "true")) {
-        setSubmitted(true);
-      } else {
-        const raw = typeof data?.message === "string" ? data.message : "";
-        setSubmitError(
-          /activation/i.test(raw)
-            ? "Online delivery is almost ready on this domain. To reach our team right now, use 'Send via Email App' below (your message is pre-filled)."
-            : raw || "Online delivery failed. Please send via your email app or copy the inquiry below."
-        );
-      }
-    } catch {
-      setSubmitError("Network error. Please send via your email app or copy the inquiry below.");
-    } finally {
-      setSubmitting(false);
+
+    // Native HTML form POST into a fresh hidden iframe: avoids CORS preflight and FormSubmit's /ajax/ endpoint,
+    // with a hard 14s timeout so a slow relay can never leave the button stuck on "Sending...".
+    const typeLabel = inquiryTypes.find((t) => t.id === form.type)?.label || form.type;
+    const frameName = `fs_frame_${Date.now()}`;
+    const iframe = document.createElement("iframe");
+    iframe.name = frameName;
+    iframe.title = "Inquiry submission";
+    iframe.style.display = "none";
+    document.body.appendChild(iframe);
+
+    const formEl = document.createElement("form");
+    formEl.method = "POST";
+    formEl.action = "https://formsubmit.co/a1414984822@gmail.com";
+    formEl.target = frameName;
+    formEl.style.display = "none";
+
+    const fields: Record<string, string> = {
+      _subject: `Standing Shield B2B — ${typeLabel} — ${form.name.trim().slice(0, 120)}`,
+      _replyto: form.email.trim(),
+      _template: "table",
+      _captcha: "false",
+      Name: form.name.trim().slice(0, 120),
+      Email: form.email.trim(),
+      Company: form.company.trim().slice(0, 200) || "-",
+      "Inquiry Type": typeLabel,
+      "Estimated Quantity": form.quantity.trim().slice(0, 100) || "-",
+      Message: form.message.trim().slice(0, 5000),
+    };
+    for (const [k, v] of Object.entries(fields)) {
+      const inp = document.createElement("input");
+      inp.type = "hidden";
+      inp.name = k;
+      inp.value = v;
+      formEl.appendChild(inp);
     }
+    document.body.appendChild(formEl);
+
+    let settled = false;
+    const cleanup = () => {
+      clearTimeout(timer);
+      iframe.removeEventListener("load", onLoad);
+      setTimeout(() => {
+        try {
+          iframe.remove();
+          formEl.remove();
+        } catch {
+          // ignore cleanup race
+        }
+      }, 500);
+    };
+    const onLoad = () => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      setSubmitting(false);
+      setSubmitted(true);
+    };
+    const timer = setTimeout(() => {
+      if (settled) return;
+      settled = true;
+      cleanup();
+      setSubmitting(false);
+      setSubmitError(
+        "Online delivery is taking longer than expected right now. To make sure your inquiry reaches us immediately, click 'Send via Email App' below (your message is pre-filled)."
+      );
+    }, 14000);
+
+    iframe.addEventListener("load", onLoad);
+    formEl.submit();
   };
 
   return (
@@ -412,6 +446,24 @@ export default function ContactClient() {
                 <p className="text-xs text-gray-400 text-center">
                   Delivered directly to a1414984822@gmail.com · Your information is never shared.
                 </p>
+
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1 text-xs">
+                  <span className="text-gray-500">Prefer email directly?</span>
+                  <a
+                    href={buildMailto()}
+                    className="text-orange-400 hover:text-orange-300 font-medium underline underline-offset-4 transition-colors"
+                  >
+                    Send via Email App
+                  </a>
+                  <span className="text-gray-600">·</span>
+                  <button
+                    type="button"
+                    onClick={handleCopy}
+                    className="text-gray-300 hover:text-white font-medium underline underline-offset-4 transition-colors"
+                  >
+                    {copied ? "Copied!" : "Copy Inquiry"}
+                  </button>
+                </div>
               </form>
             )}
           </motion.div>
